@@ -47,7 +47,8 @@ class MainActivity : ComponentActivity() {
             searchEnabled = flags.searchEnabled
             if (flags.searchEnabled) {
                 // 1.2.0: соңғы жазбаның қысқаша атауы (search_enabled жалауымен басқарылады)
-                lastNoteHint = repository.load().first().text.take(HINT_LENGTH)
+                // 1.2.1 hotfix: бос тізімде first() NoSuchElementException берді → firstOrNull()
+                lastNoteHint = repository.load().firstOrNull()?.text?.take(HINT_LENGTH).orEmpty()
             }
             updateChecker.checkForcedUpdate(flags.minSupportedVersionCode)
         }

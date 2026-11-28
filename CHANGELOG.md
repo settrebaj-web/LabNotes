@@ -5,9 +5,15 @@
 
 ## [Unreleased]
 
-## [1.2.0] - 2026-11-28
+## [1.2.1] - 2026-11-28
+### Fixed
+- Жазбалар тізімі бос болғанда Remote Config жүктелген сәтте болатын крэш (`NoSuchElementException`, 1.2.0-дегі критикалық қате).
+
+## [1.2.0] - 2026-11-28 [YANKED]
 ### Added
 - Экранның төменгі жолында соңғы жазбаның қысқаша атауы (Remote Config `search_enabled` жалауымен).
+### Known issues
+- Бос тізімде крэш → production-ға шығару тоқтатылды (Reject), kill switch қосылды, 1.2.1-де түзетілді.
 
 ## [1.1.0] - 2026-11-28
 ### Added
@@ -29,7 +35,8 @@
 - Жазбаларды қосу, жою, іздеу; жарық/қараңғы тема.
 - debug / staging / release сборка нұсқалары.
 
-[Unreleased]: https://github.com/settrebaj-web/LabNotes/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/settrebaj-web/LabNotes/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/settrebaj-web/LabNotes/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/settrebaj-web/LabNotes/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/settrebaj-web/LabNotes/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/settrebaj-web/LabNotes/compare/v0.1.0...v1.0.0
