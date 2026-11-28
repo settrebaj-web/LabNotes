@@ -37,3 +37,17 @@ APK жүктеу (RuStore үшін өз кілтіңізбен қол қойыл
 4. Release review беті (ескертулер).
 5. Publishing overview / «Available to internal testers» мәртебесі.
 6. Телефондағы Play Store бетінде «Внутреннее тестирование» белгісі бар қосымша.
+
+---
+
+## Менің нәтижем — GitHub Releases
+https://github.com/settrebaj-web/LabNotes/releases
+
+| Нұсқа | Күйі |
+|---|---|
+| v1.0.0 | Latest (internal → production растаумен), `LabNotes-v1.0.0.apk` 1.82 МБ |
+| v1.1.0 | production |
+| v1.2.0 | тек pre-release (internal) — production **Reject** (критикалық баг) |
+| v1.2.1 | hotfix → production |
+
+Әр релизді `release.yml` жасайды: қол қойылған AAB+APK, mapping.txt артефакт (90 күн), APK релизге тіркеледі.

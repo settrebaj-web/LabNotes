@@ -39,3 +39,19 @@ CI арқылы: Actions → **Rollout control** → fraction `0.1`, status `inP
 > және `rollout.yml` конфигурациясымен көрсетіп, кестедегі шешімдерді сипаттаңыз.
 
 Есепке: Manage rollout диалогы 10%-бен, Release dashboard.
+
+---
+
+## Менің іске асыруым (GitHub Releases арнасы)
+
+GitHub Releases пайыздық (1 % → 10 %) раздачаны қолдамайды, сондықтан кезеңдер былай модельденді:
+
+| Кезең | GitHub-тағы баламасы | Растау |
+|---|---|---|
+| internal / closed | `v*` тегі → **pre-release** (тестерлер сілтеме бойынша жүктейді) | автоматты (`internal` job) |
+| production 100 % | pre-release → **Latest** | `production` environment, Required reviewer |
+| Halt | production растауын **Reject** | қолмен |
+
+Нақты мысал: 1.2.0 internal-да тұрған кезде Crashlytics крэшті анықтады → production **Reject** (21:58) →
+1.2.0 ешқашан Latest болған жоқ (`docs/14`). Пайыздық staged rollout пен Vitals шектері үшін Play Console
+нұсқасы жоғарыда сипатталды және `rollout.yml` workflow-ында дайын тұр (Play аккаунты болғанда іске қосылады).

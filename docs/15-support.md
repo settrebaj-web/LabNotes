@@ -92,3 +92,18 @@ Upload key жоғалса: Play Console → App integrity → Request upload key
 Жауап — 48 сағатта; critical/high — 7 күнде түзету, medium — келесі релизде; түзету шыққанға дейін ақпарат жарияланбайды
 (responsible disclosure). Keystore немесе API кілті ағып кетсе: кілттерді ауыстыру (upload key reset, Firebase API key restriction),
 git тарихынан тазарту (`git filter-repo`), CI secrets жаңарту.
+
+---
+
+## Менің нәтижем (A бөлімі, 28.11.2026)
+GitHub: https://github.com/settrebaj-web/LabNotes/issues
+- Белгілер жасалды: `P0-critical` (#b60205), `P1-high` (#d93f0b), `P2-medium` (#fbca04), `P3-low` (#0e8a16) — сипаттамаларында SLA.
+
+| Issue | Түрі | Басымдық | Өңдеу |
+|---|---|---|---|
+| **#11** «Пробелдерден тұратын жазба сақталып қалады» | bug | P2-medium | Триаж-жауап → тексеру: қайталанбады, `NoteRules.normalize` + unit-тест `blank input is rejected` (CI #24 ✅) → **жабылды** |
+| **#12** «Жазбаларды түспен белгілеу» | enhancement | P3-low | Триаж-жауап, backlog / 1.3.0 жоспары, **ашық** |
+| **#13** «Жазбалар бұлтқа сақтала ма?» | question | P3-low | Жауап (құрылғыда, Android Auto Backup, саясатқа сілтеме) → **жабылды** |
+
+Dependabot 10 PR ашты (AGP 9.5, Kotlin 2.4, ktlint 14 т.б.) — CI-да құлайды; major жаңартулар саясат бойынша
+бөлек тармақта тексеріледі, merge жасалмады.
