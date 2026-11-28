@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var updateChecker: UpdateChecker
     private var searchEnabled by mutableStateOf(true)
     private var showPrivacyNotice by mutableStateOf(false)
+    private var lastNoteHint by mutableStateOf("")
 
     private val updateLauncher =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
@@ -44,6 +45,10 @@ class MainActivity : ComponentActivity() {
 
         flags.fetch {
             searchEnabled = flags.searchEnabled
+            if (flags.searchEnabled) {
+                // 1.2.0: соңғы жазбаның қысқаша атауы (search_enabled жалауымен басқарылады)
+                lastNoteHint = repository.load().first().text.take(HINT_LENGTH)
+            }
             updateChecker.checkForcedUpdate(flags.minSupportedVersionCode)
         }
         Telemetry.event("app_open", mapOf("version" to BuildConfig.VERSION_NAME))
@@ -64,7 +69,7 @@ class MainActivity : ComponentActivity() {
                     repository = repository,
                     searchEnabled = searchEnabled,
                     showDebugTools = BuildConfig.SHOW_DEBUG_TOOLS,
-                    footer = footer
+                    footer = if (lastNoteHint.isEmpty()) footer else "$footer · Соңғы: $lastNoteHint"
                 )
                 if (showPrivacyNotice) {
                     PrivacyNoticeDialog(onAccept = {
@@ -85,6 +90,7 @@ class MainActivity : ComponentActivity() {
     private companion object {
         const val PREFS_APP = "app"
         const val KEY_PRIVACY_ACK = "privacy_ack"
+        const val HINT_LENGTH = 20
     }
 }
 

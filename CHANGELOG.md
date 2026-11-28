@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-28
+### Added
+- Экранның төменгі жолында соңғы жазбаның қысқаша атауы (Remote Config `search_enabled` жалауымен).
+
 ## [1.1.0] - 2026-11-28
 ### Added
 - Алғашқы іске қосуда құпиялылық туралы хабарлама (саясатқа сілтемемен).
@@ -25,7 +29,8 @@
 - Жазбаларды қосу, жою, іздеу; жарық/қараңғы тема.
 - debug / staging / release сборка нұсқалары.
 
-[Unreleased]: https://github.com/settrebaj-web/LabNotes/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/settrebaj-web/LabNotes/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/settrebaj-web/LabNotes/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/settrebaj-web/LabNotes/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/settrebaj-web/LabNotes/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/settrebaj-web/LabNotes/releases/tag/v0.1.0
