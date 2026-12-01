@@ -12,6 +12,9 @@ complexity:
     ignoreAnnotated: ['Composable']
 
 style:
+  # .editorconfig-тегі ktlint шегімен (max_line_length = 140) бірдей
+  MaxLineLength:
+    maxLineLength: 140
   MagicNumber:
     ignorePropertyDeclaration: true
     ignoreAnnotated: ['Composable']

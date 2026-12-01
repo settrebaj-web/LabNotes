@@ -21,3 +21,8 @@ app/google-services.json
 
 # Релиз артефактілері (mapping.txt т.б.) — CI artifacts/GitHub Releases ішінде сақталады
 /release-artifacts/
+
+# Басқа жұмыстар (ЕГЖ) уақытша осы папкада тұр — LabNotes репозиторийіне кірмейді
+/StudyMedia/
+/StudyMedia_EGZh/
+/Lab8_LabNotes_esep.docx

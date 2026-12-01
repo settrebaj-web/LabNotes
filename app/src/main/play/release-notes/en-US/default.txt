@@ -1,3 +1,1 @@
-LabNotes 1.2.1:
-• Fixed a crash on launch when the note list is empty
-• Last note hint at the bottom of the screen
+1.4.0: separate note title and content, note editor screen, search by title and content.
